@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign In — Artha</title>
+
+    <meta name="description"
+          content="Sign in to Artha and continue your reading journey.">
+
+</head>
+
+<body>
+
+<div class="parallax-background"></div>
+
+<header class="site-header">
+    <a th:href="@{/}" class="brand">Artha</a>
+
+    <nav class="main-navigation">
+        <a th:href="@{/#discover}">Discover</a>
+        <a th:href="@{/#genres}">Genres</a>
+        <a th:href="@{/#experience}">Experience</a>
+    </nav>
+
+    <div class="header-account">
+    </div>
+</header>
+
+
+<main class="auth-page">
+
+
+    <section class="auth-card">
+
+        <div class="auth-heading">
+            <span class="auth-eyebrow">WELCOME BACK</span>
+
+            <h1>Continue your journey.</h1>
+
+            <p>
+                Return to the stories, ideas and discoveries
+                waiting for you.
+            </p>
+        </div>
+
+        <div class="auth-message error-message"
+             th:if="${param.error}">
+            Invalid email or password. Please try again.
+        </div>
+
+        <div class="auth-message success-message"
+             th:if="${param.logout}">
+            You have been signed out successfully.
+        </div>
+
+        <div class="auth-message success-message"
+            th:if="${param.registered}">
+            Your Artha account has been created successfully. Please sign in.
+        </div>
+
+        <form th:action="@{/login}" method="post" class="auth-form">
+
+            <div class="form-group">
+                <label for="email">Email address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="auth-submit">
+                Sign In
+                <span aria-hidden="true">→</span>
+            </button>
+
+        </form>
+
+        <div class="auth-divider">
+            <span>YOUR NEXT CHAPTER AWAITS</span>
+        </div>
+
+        <p class="auth-switch">
+            New to Artha?
+            <a th:href="@{/register}">Create an account</a>
+        </p>
+
+        <a th:href="@{/}" class="back-home">
+            ← Back to home
+        </a>
+
+    </section>
+
+    <footer class="auth-footer">
+        Every page is a new beginning.
+    </footer>
+
+</main>
+</body>
+</html>

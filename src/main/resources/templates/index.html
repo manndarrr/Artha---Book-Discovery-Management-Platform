@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Artha — Give Meaning to Your Journey</title>
+
+    <meta name="description"
+          content="Discover books, explore languages and find meaning in every page.">
+
+</head>
+
+<body>
+
+    <!-- Independent cosmic background -->
+    <div class="parallax-background"></div>
+
+    <!-- Foreground content -->
+    <div class="page-content">
+
+        <!-- Navigation -->
+        <header class="site-header">
+            <a href="/" class="brand">Artha</a>
+
+            <nav class="main-navigation">
+                <a href="#discover">Discover</a>
+                <a href="#genres">Genres</a>
+                <a href="#experience">Experience</a>
+                <a href="/profile" sec:authorize="isAuthenticated()">Profile</a>
+            </nav>
+
+            <div class="header-account">
+
+                <a href="/login"
+                   class="sign-in-link"
+                   sec:authorize="!isAuthenticated()">
+                    Sign In
+                </a>
+            
+            </div>
+        </header>
+
+        <main>
+
+            <!-- Hero -->
+            <section class="welcome-section" id="home">
+                <div class="hero-content">
+                    <span class="hero-eyebrow">
+                        A WORLD OF STORIES AWAITS
+                    </span>
+
+                    <h1>Artha</h1>
+
+                    <p class="hero-tagline">
+                        Give meaning to your journey.
+                    </p>
+
+                    <p class="hero-description">
+                        Discover stories, explore new perspectives,
+                        and uncover the meaning behind every word.
+                    </p>
+
+                    <a href="#discover" class="primary-button">
+                        Begin Your Journey
+                    </a>
+                </div>
+            </section>
+
+            <!-- Discover -->
+            <section class="library-section" id="discover">
+                <span class="section-eyebrow">THE WORLD OF BOOKS</span>
+
+                <h2>A Universe of Stories</h2>
+
+                <p>
+                    Every book opens a new world.
+                    Find the stories that speak to you,
+                    inspire your imagination, and expand your horizons.
+                </p>
+            </section>
+
+
+            <!-- Featured Book Collection -->
+            <section class="featured-section" id="featured">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">CURATED FOR YOUR JOURNEY</span>
+                        <h2>Stories Worth Discovering</h2>
+                        <p>Explore timeless stories and extraordinary ideas.</p>
+                    </div>
+
+                    <div class="carousel-controls">
+                        <button class="carousel-button"
+                                type="button"
+                                aria-label="Previous books"
+                                id="books-previous">&#8592;</button>
+
+                        <button class="carousel-button"
+                                type="button"
+                                aria-label="Next books"
+                                id="books-next">&#8594;</button>
+                    </div>
+                </div>
+
+                <div class="featured-carousel" id="featured-carousel">
+    <article class="featured-book" th:each="book : ${featuredBooks}">
+        <a th:href="${book.openLibraryUrl}"
+           class="book-discovery-link"
+           target="_blank"
+           rel="noopener noreferrer"
+           th:attr="aria-label=|Discover ${book.title}|">
+
+            <div class="book-cover">
+                <img th:if="${book.coverUrl != null}"
+                     th:src="${book.coverUrl}"
+                     th:alt="|Cover of ${book.title}|"
+                     loading="lazy">
+
+                <div class="book-cover-fallback"
+                     th:if="${book.coverUrl == null}">
+                    <span class="cover-category"
+                          th:text="${book.category}">DISCOVER</span>
+                    <h3 th:text="${book.title}">Book title</h3>
+                    <span class="cover-author"
+                          th:text="${book.author}">Author</span>
+                </div>
+            </div>
+
+            <div class="book-information">
+                <span th:text="${book.category}">DISCOVER</span>
+                <h3 th:text="${book.title}">Book title</h3>
+                <p th:text="${book.author}">Author</p>
+            </div>
+        </a>
+    </article>
+
+    <div class="library-grid-placeholder"
+         th:if="${#lists.isEmpty(featuredBooks)}">
+        <span>THE WORLD OF BOOKS</span>
+        <h3>New stories are finding their way here.</h3>
+        <p>The catalogue is temporarily unavailable. Please visit again soon.</p>
+    </div>
+</div>
+            </section>
+
+            <!-- Library Grid -->
+            <section class="library-grid-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">YOUR NEXT CHAPTER</span>
+                        <h2>Explore the Library</h2>
+                        <p>A growing collection of ideas, stories and knowledge.</p>
+                    </div>
+                </div>
+
+                <div class="library-grid" id="library-grid">
+
+                    <article class="featured-book" th:each="book : ${libraryBooks}">
+                        <a th:href="${book.openLibraryUrl}"
+                           class="book-discovery-link"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           th:attr="aria-label=|Discover ${book.title}|">
+
+                            <div class="book-cover">
+                                <img th:if="${book.coverUrl != null}"
+                                     th:src="${book.coverUrl}"
+                                     th:alt="${'Cover of ' + book.title}"
+                                     loading="lazy">
+
+                                <div class="book-cover-fallback"
+                                     th:if="${book.coverUrl == null}">
+                                    <span class="cover-category"
+                                          th:text="${book.category}">DISCOVER</span>
+                                    <h3 th:text="${book.title}">Book title</h3>
+                                    <span class="cover-author"
+                                          th:text="${book.author}">Author</span>
+                                </div>
+                            </div>
+
+                            <div class="book-information">
+                                <span th:text="${book.category}">DISCOVER</span>
+                                <h3 th:text="${book.title}">Book title</h3>
+                                <p th:text="${book.author}">Author</p>
+                            </div>
+                        </a>
+                    </article>
+
+                    <div class="library-grid-placeholder"
+                         th:if="${#lists.isEmpty(libraryBooks)}">
+                        <span>YOUR LIBRARY</span>
+                        <h3>Discover something extraordinary.</h3>
+                        <p>More books and collections will appear here.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Genres -->
+            <section class="explore-section" id="genres">
+                <span class="section-eyebrow">FIND YOUR NEXT ADVENTURE</span>
+
+                <h2>Explore Beyond the Ordinary</h2>
+
+                <p>
+                    From timeless classics to fascinating discoveries,
+                    explore stories across genres, cultures, and languages.
+                </p>
+            </section>
+
+            <!-- Reading experience -->
+            <section class="experience-section" id="experience">
+                <span class="section-eyebrow">MORE THAN JUST READING</span>
+
+                <h2>Discover the Meaning Within</h2>
+
+                <p>
+                    Understand unfamiliar words, explore contextual meanings,
+                    and build your own personal dictionary as you read.
+                </p>
+
+                <a href="#home" class="secondary-button">
+                    Back to the Beginning
+                </a>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <a href="#home" class="footer-brand">Artha</a>
+            <p>Give meaning to your journey.</p>
+            <span>© 2026 Artha. All rights reserved.</span>
+        </footer>
+
+    </div>
+
+    <script th:src="@{/js/parallax.js}"></script>
+
+</body>
+</html>

@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile — Artha</title>
+    <meta name="description" content="Your personal reading space on Artha.">
+</head>
+<body>
+
+  <div class="parallax-background"></div>
+
+<main class="profile-page">
+
+
+        <header class="site-header">
+            <a th:href="@{/}" class="brand">Artha</a>
+
+            <nav class="main-navigation">
+                <a th:href="@{/#discover}">Discover</a>
+                <a th:href="@{/#genres}">Genres</a>
+                <a th:href="@{/#experience}">Experience</a>
+            </nav>
+
+            <div class="header-account">
+                <a th:href="@{/login}"
+                   class="sign-in-link"
+                   sec:authorize="!isAuthenticated()">
+                    Sign In
+                </a>
+
+                <div class="authenticated-navigation"
+                     sec:authorize="isAuthenticated()">
+
+
+                    <form th:action="@{/logout}" method="post">
+                        <button type="submit" class="sign-out-link">
+                            Sign Out
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </header>
+
+
+    <section class="profile-intro">
+        <span class="profile-eyebrow">YOUR PERSONAL SPACE</span>
+        <h1>Your reading journey.</h1>
+        <p>A home for your stories, discoveries and everything in between.</p>
+    </section>
+
+    <section class="profile-hero">
+
+        <div class="profile-avatar"
+             th:text="${#strings.substring(account.displayName, 0, 1).toUpperCase()}">
+            A
+        </div>
+
+        <div class="profile-identity">
+            <span class="profile-label">READER PROFILE</span>
+            <h2 th:text="${account.displayName}">Reader Name</h2>
+            <p th:text="${account.email}">reader@example.com</p>
+        </div>
+
+        <div class="profile-member">
+            <span>MEMBER SINCE</span>
+            <strong th:text="${#temporals.format(account.createdAt, 'MMMM yyyy')}">
+                November 2026
+            </strong>
+        </div>
+
+    </section>
+
+    <section class="profile-grid">
+
+        <article class="profile-panel account-panel">
+            <div class="panel-heading">
+                <div>
+                    <span class="profile-label">ACCOUNT</span>
+                    <h2>Personal details</h2>
+                </div>
+                <span class="panel-icon">✦</span>
+            </div>
+
+            <div class="detail-row">
+                <span>Display name</span>
+                <strong th:text="${account.displayName}">Reader Name</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Email address</span>
+                <strong th:text="${account.email}">reader@example.com</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Account status</span>
+                <strong class="status-active"
+                        th:text="${account.enabled ? 'Active' : 'Inactive'}">
+                    Active
+                </strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Membership</span>
+                <strong>Artha Reader</strong>
+            </div>
+        </article>
+
+        <article class="profile-panel reading-panel">
+            <span class="profile-label">YOUR READING LIFE</span>
+            <h2>Every story starts somewhere.</h2>
+
+            <div class="reading-empty">
+                <span class="reading-symbol">✧</span>
+                <h3>Your library is waiting.</h3>
+                <p>
+                    Your reading activity, completed books and
+                    personal collections will appear here.
+                </p>
+                <a th:href="@{/}" class="profile-link">
+                    Explore the library →
+                </a>
+            </div>
+        </article>
+
+        <article class="profile-panel preferences-panel">
+            <span class="profile-label">YOUR PREFERENCES</span>
+            <h2>Make Artha yours.</h2>
+            <p>
+                Your preferred language, favourite genres and
+                reading preferences will live here.
+            </p>
+            <span class="coming-soon">PERSONALIZATION COMING SOON</span>
+        </article>
+
+    </section>
+
+    <footer class="profile-footer">
+        <a th:href="@{/}">← Return to your library</a>
+        <span>Every page is a new beginning.</span>
+    </footer>
+
+</main>
+    <script th:src="@{/js/parallax.js}"></script>
+</body>
+</html>
